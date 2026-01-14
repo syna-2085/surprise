@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: #ffe1ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Square card */
+    .card {
+      width: 90vmin;
+      height: 90vmin;
+      background: #ffe1ec;
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    /* Scroll window */
+    .lyrics-wrapper {
+      position: absolute;
+      top: 8%;
+      left: 5%;
+      width: 90%;
+      height: 60%;
+      overflow: hidden;
+    }
+
+    .lyrics {
+      color: rgba(255, 120, 170, 0.45);
+      font-size: 1.05rem;
+      line-height: 2.1rem;
+      text-align: center;
+      transition: transform 0.15s ease-out;
+    }
+
+    /* Heart at bottom */
+    .heart-container {
+      position: absolute;
+      bottom: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .heart {
+      width: 95px;
+      height: 95px;
+      background: #ff4f8b;
+      position: relative;
+      transform: rotate(-45deg);
+      animation: beat 1.1s infinite;
+      box-shadow: 0 0 20px rgba(255, 79, 139, 0.6);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 95px;
+      height: 95px;
+      background: #ff4f8b;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart::before {
+      top: -47.5px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 47.5px;
+      top: 0;
+    }
+
+    @keyframes beat {
+      0% { transform: scale(1) rotate(-45deg); }
+      25% { transform: scale(1.1) rotate(-45deg); }
+      40% { transform: scale(1) rotate(-45deg); }
+      60% { transform: scale(1.15) rotate(-45deg); }
+      100% { transform: scale(1) rotate(-45deg); }
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 2%;
+      width: 100%;
+      text-align: center;
+      font-size: 0.7rem;
+      color: rgba(255, 120, 170, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <div class="lyrics-wrapper">
+      <div class="lyrics" id="lyrics">
+             1 month huh ❤<br />
+     look at where we are, <br />
+     none of us ever expected this to happen<br />
+     but here we are hehhehehe<br />
+     you make me happy <br />
+     bliss is what i feel with you <br />
+     im bad at expressing my feelings <br />
+     but i love you very much <br />
+     so much that it does not have any limits <br />
+     thank you for existing <br />
+     i love you ❤ <br />
+     Iss qadar<br />
+     Tu mujhe pyaar kar<br />
+     Jisey kabhi na main sakoon<br />
+     Phir bhula...<br />
+     Zindagi laayi humein yahaan<br />
+     Koi iraada toh raha hoga bhala<br />
+
+
+     Ke darkhaast hai yeh<br />
+     Jo aayi raat hai yeh<br />
+     Tu meri baahon mein duniya bhula de<br />
+     Jo ab lamhaat hain yeh<br />
+     Bade hi khaas hain yeh<br />
+
+     Tu meri baahon mein duniya bhula <br />
+      </div>
+    </div>
+
+    <div class="heart-container">
+      <div class="heart"></div>
+    </div>
+
+    
+
+  
+
+  <script>
+    const lyrics = document.getElementById('lyrics');
+    const wrapper = document.querySelector('.lyrics-wrapper');
+
+    document.addEventListener('mousemove', (e) => {
+      const rect = wrapper.getBoundingClientRect();
+      const relY = e.clientY - rect.top;
+      const percent = relY / rect.height;
+      const maxScroll = lyrics.scrollHeight - rect.height;
+      lyrics.style.transform = `translateY(${-maxScroll * percent}px)`;
+    });
+
+    document.addEventListener('touchmove', (e) => {
+      const touch = e.touches[0];
+      const rect = wrapper.getBoundingClientRect();
+      const relY = touch.clientY - rect.top;
+      const percent = relY / rect.height;
+      const maxScroll = lyrics.scrollHeight - rect.height;
+      lyrics.style.transform = `translateY(${-maxScroll * percent}px)`;
+    });
+  </script>
+
+</body>
+</html>
